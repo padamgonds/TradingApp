@@ -1,0 +1,86 @@
+@page
+@model Trading_App.Pages.Trading.OrderModel
+@using Trading_App.Models
+@{
+    ViewData["Title"] = "Place Order";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-1">Place order</h1>
+        <p class="text-muted mb-0">Submit a market buy or sell order at the listed price.</p>
+    </div>
+    <a class="btn btn-outline-secondary" asp-page="/Trading/Portfolio">Portfolio</a>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <div class="alert alert-success">@Model.StatusMessage</div>
+}
+
+<div class="row g-4 align-items-start">
+    <div class="col-lg-5">
+        <form method="post" class="order-ticket">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Input.EquityId" class="form-label">Equity</label>
+                <select asp-for="Input.EquityId" asp-items="Model.EquityOptions" class="form-select" onchange="window.location='?equityId=' + this.value"></select>
+                <span asp-validation-for="Input.EquityId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Side" class="form-label">Side</label>
+                <select asp-for="Input.Side" asp-items="Html.GetEnumSelectList<OrderSide>()" class="form-select"></select>
+                <span asp-validation-for="Input.Side" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Quantity" class="form-label">Quantity</label>
+                <input asp-for="Input.Quantity" class="form-control" min="1" />
+                <span asp-validation-for="Input.Quantity" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit order</button>
+        </form>
+    </div>
+    <div class="col-lg-7">
+        @if (Model.SelectedEquity is not null)
+        {
+            <div class="chart-panel">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h2 class="h5 mb-1">@Model.SelectedEquity.Symbol price movement</h2>
+                        <p class="text-muted mb-0">@Model.SelectedEquity.Name</p>
+                    </div>
+                    <div class="text-end">
+                        <div class="chart-price">@Model.FormatMoney(Model.CurrentPrice)</div>
+                        <div class="@(Model.PriceChange >= 0 ? "text-success" : "text-danger")">
+                            @(Model.PriceChange >= 0 ? "+" : "")@Model.FormatMoney(Model.PriceChange)
+                            (@(Model.PriceChangePercent >= 0 ? "+" : "")@Model.FormatPercent(Model.PriceChangePercent))
+                        </div>
+                    </div>
+                </div>
+                <svg class="stock-chart" viewBox="0 0 520 180" role="img" aria-label="Selected stock price chart">
+                    <line x1="0" y1="170" x2="520" y2="170" class="chart-grid" />
+                    <line x1="0" y1="90" x2="520" y2="90" class="chart-grid" />
+                    <line x1="0" y1="10" x2="520" y2="10" class="chart-grid" />
+                    <polyline points="@Model.ChartPolyline" class="chart-line @(Model.PriceChange >= 0 ? "chart-line-up" : "chart-line-down")" />
+                    @for (var index = 0; index < Model.ChartSeries.Count; index++)
+                    {
+                        var point = Model.ChartSeries[index];
+                        var x = Model.ChartSeries.Count == 1 ? 260 : index * (520m / (Model.ChartSeries.Count - 1));
+                        var range = Math.Max(1, Model.ChartMax - Model.ChartMin);
+                        var y = 180 - ((point.Price - Model.ChartMin) / range * 160) - 10;
+                        <circle cx="@x.ToString("0.0")" cy="@y.ToString("0.0")" r="4" class="chart-dot" />
+                    }
+                </svg>
+                <div class="d-flex justify-content-between small text-muted mt-2">
+                    <span>@Model.ChartSeries.First().Label</span>
+                    <span>Demo movement: 1% - 5%</span>
+                    <span>@Model.ChartSeries.Last().Label</span>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

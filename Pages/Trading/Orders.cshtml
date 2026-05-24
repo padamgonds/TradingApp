@@ -1,0 +1,48 @@
+@page
+@model Trading_App.Pages.Trading.OrdersModel
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-1">Orders</h1>
+        <p class="text-muted mb-0">Filled buy and sell equity orders.</p>
+    </div>
+    <a class="btn btn-primary" asp-page="/Trading/Order">New order</a>
+</div>
+
+@if (Model.Orders.Count == 0)
+{
+    <p class="text-muted">No orders have been placed.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Symbol</th>
+                    <th>Side</th>
+                    <th class="text-end">Quantity</th>
+                    <th class="text-end">Price</th>
+                    <th class="text-end">Notional</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>@order.PlacedAtUtc.ToLocalTime().ToString("g")</td>
+                    <td class="fw-semibold">@order.Equity?.Symbol</td>
+                    <td>@order.Side</td>
+                    <td class="text-end">@order.Quantity</td>
+                    <td class="text-end">@Model.FormatMoney(order.Price)</td>
+                    <td class="text-end">@Model.FormatMoney(order.Quantity * order.Price)</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

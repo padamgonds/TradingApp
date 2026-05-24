@@ -1,0 +1,64 @@
+@page
+@model Trading_App.Pages.Trading.PortfolioModel
+@{
+    ViewData["Title"] = "Portfolio";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-1">Portfolio</h1>
+        <p class="text-muted mb-0">Current holdings and market value.</p>
+    </div>
+    <a class="btn btn-primary" asp-page="/Trading/Order">Trade</a>
+</div>
+
+@if (Model.Holdings.Count == 0)
+{
+    <p class="text-muted">No holdings yet. Place a buy order to start building a portfolio.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Name</th>
+                    <th>Movement</th>
+                    <th class="text-end">Quantity</th>
+                    <th class="text-end">Avg cost</th>
+                    <th class="text-end">Current price</th>
+                    <th class="text-end">Market value</th>
+                    <th class="text-end">Unrealized P/L</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var holding in Model.Holdings)
+            {
+                <tr>
+                    <td class="fw-semibold">@holding.Symbol</td>
+                    <td>@holding.Name</td>
+                    <td>
+                        <svg class="sparkline" viewBox="0 0 180 52" role="img" aria-label="@holding.Symbol price movement">
+                            <polyline points="@holding.Sparkline" class="chart-line @(holding.ProfitLoss >= 0 ? "chart-line-up" : "chart-line-down")" />
+                        </svg>
+                        <div class="small text-muted">Demo movement: 1% - 5%</div>
+                    </td>
+                    <td class="text-end">@holding.Quantity</td>
+                    <td class="text-end">@Model.FormatMoney(holding.AverageCost)</td>
+                    <td class="text-end">@Model.FormatMoney(holding.CurrentPrice)</td>
+                    <td class="text-end">@Model.FormatMoney(holding.MarketValue)</td>
+                    <td class="text-end @(holding.ProfitLoss >= 0 ? "text-success" : "text-danger")">@Model.FormatMoney(holding.ProfitLoss)</td>
+                </tr>
+            }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="6">Total</th>
+                    <th class="text-end">@Model.FormatMoney(Model.TotalValue)</th>
+                    <th class="text-end @(Model.TotalProfitLoss >= 0 ? "text-success" : "text-danger")">@Model.FormatMoney(Model.TotalProfitLoss)</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}

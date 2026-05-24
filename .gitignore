@@ -1,0 +1,13 @@
+bin/
+obj/
+
+*.user
+*.suo
+.vs/
+
+app.db-shm
+app.db-wal
+app.db
+db-backup-*/
+server.out.log
+server.err.log

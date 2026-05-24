@@ -1,0 +1,90 @@
+@page
+@model Trading_App.Pages.Trading.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-1">Dashboard</h1>
+        <p class="text-muted mb-0">Watchlist, portfolio value, and recent trading activity.</p>
+    </div>
+    <a class="btn btn-primary" asp-page="/Trading/Order">Place order</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="metric">
+            <span>Portfolio value</span>
+            <strong>@Model.PortfolioValue.ToString("C")</strong>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric">
+            <span>Open holdings</span>
+            <strong>@Model.HoldingCount</strong>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric">
+            <span>Total orders</span>
+            <strong>@Model.OrderCount</strong>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <h2 class="h5">Market</h2>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Name</th>
+                        <th class="text-end">Current price</th>
+                        <th class="text-end">Demo change</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var equity in Model.Equities)
+                {
+                    <tr>
+                        <td class="fw-semibold">@equity.Symbol</td>
+                        <td>@equity.Name</td>
+                        <td class="text-end">@Model.FormatMoney(equity.CurrentPrice)</td>
+                        <td class="text-end @(equity.PriceChange >= 0 ? "text-success" : "text-danger")">
+                            @(equity.PriceChange >= 0 ? "+" : "")@Model.FormatMoney(equity.PriceChange)
+                            <span class="d-block small">@(equity.PriceChangePercent >= 0 ? "+" : "")@Model.FormatPercent(equity.PriceChangePercent)</span>
+                        </td>
+                        <td class="text-end"><a asp-page="/Trading/Order" asp-route-equityId="@equity.Id">Trade</a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <h2 class="h5">Recent orders</h2>
+        @if (Model.RecentOrders.Count == 0)
+        {
+            <p class="text-muted">No orders yet.</p>
+        }
+        else
+        {
+            <div class="list-group">
+            @foreach (var order in Model.RecentOrders)
+            {
+                <a class="list-group-item list-group-item-action" asp-page="/Trading/Orders">
+                    <div class="d-flex justify-content-between">
+                        <strong>@order.Side @order.Quantity @order.Equity?.Symbol</strong>
+                        <span>@Model.FormatMoney(order.Price)</span>
+                    </div>
+                    <small class="text-muted">@order.PlacedAtUtc.ToLocalTime().ToString("g")</small>
+                </a>
+            }
+            </div>
+        }
+    </div>
+</div>

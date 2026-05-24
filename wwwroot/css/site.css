@@ -1,0 +1,155 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background: #f7f8fa;
+  color: #18212f;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.navbar,
+.footer {
+  background: #ffffff;
+}
+
+.home-hero {
+  align-items: center;
+  background: linear-gradient(135deg, #eef7f1 0%, #f8fafc 54%, #eef4ff 100%);
+  border: 1px solid #dce3ea;
+  border-radius: 8px;
+  display: flex;
+  min-height: 360px;
+  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.home-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  color: #35624b;
+  font-weight: 700;
+  margin-bottom: .5rem;
+  text-transform: uppercase;
+}
+
+.feature-panel,
+.metric,
+.order-ticket {
+  background: #ffffff;
+  border: 1px solid #dce3ea;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.feature-panel {
+  height: 100%;
+}
+
+.feature-panel p {
+  color: #5f6b7a;
+  margin-bottom: 0;
+}
+
+.metric span {
+  color: #5f6b7a;
+  display: block;
+  font-size: .9rem;
+}
+
+.metric strong {
+  display: block;
+  font-size: 1.75rem;
+  margin-top: .25rem;
+}
+
+.order-ticket,
+.chart-panel {
+  max-width: 520px;
+}
+
+.chart-panel {
+  background: #ffffff;
+  border: 1px solid #dce3ea;
+  border-radius: 8px;
+  max-width: none;
+  padding: 1.25rem;
+}
+
+.chart-price {
+  color: #18212f;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.stock-chart,
+.sparkline {
+  display: block;
+  overflow: visible;
+  width: 100%;
+}
+
+.stock-chart {
+  height: 220px;
+}
+
+.sparkline {
+  height: 52px;
+  max-width: 180px;
+}
+
+.chart-grid {
+  stroke: #dce3ea;
+  stroke-width: 1;
+}
+
+.chart-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.sparkline .chart-line {
+  stroke-width: 3;
+}
+
+.chart-line-up {
+  stroke: #2f6b4f;
+}
+
+.chart-line-down {
+  stroke: #b23a48;
+}
+
+.chart-dot {
+  fill: #ffffff;
+  stroke: #2f6b4f;
+  stroke-width: 2;
+}

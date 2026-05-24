@@ -1,0 +1,45 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="home-hero">
+    <div>
+        <p class="eyebrow">ASP.NET Core + SQLite</p>
+        <h1>TradeDesk</h1>
+        <p class="lead">A compact Razor Pages trading platform with Identity login, roles, buy and sell orders, portfolio tracking, and an admin view.</p>
+        <div class="d-flex flex-wrap gap-2">
+            @if (User.IsInRole("Admin"))
+            {
+                <a class="btn btn-primary" asp-page="/Admin/Users">Open admin oversight</a>
+            }
+            else
+            {
+                <a class="btn btn-primary" asp-page="/Trading/Dashboard">Open dashboard</a>
+            }
+            <a class="btn btn-outline-secondary" asp-area="Identity" asp-page="/Account/Register">Create account</a>
+        </div>
+    </div>
+</section>
+
+<div class="row g-3 mt-4">
+    <div class="col-md-4">
+        <div class="feature-panel">
+            <h2 class="h5">Orders</h2>
+            <p>Buy and sell seeded equities with immediate fills at the current listed price.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-panel">
+            <h2 class="h5">Portfolio</h2>
+            <p>Track quantity, average cost, market value, and unrealized profit or loss.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-panel">
+            <h2 class="h5">Roles</h2>
+            <p>Identity users can trade, while admins can view registered accounts and role assignments.</p>
+        </div>
+    </div>
+</div>

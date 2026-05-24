@@ -1,0 +1,142 @@
+@page
+@model Trading_App.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "Admin Oversight";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-1">Admin oversight</h1>
+        <p class="text-muted mb-0">Monitor users, trading activity, holdings, and portfolio value.</p>
+    </div>
+    <span class="badge text-bg-warning">Admin only</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="metric">
+            <span>Registered users</span>
+            <strong>@Model.UserCount</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="metric">
+            <span>Trading users</span>
+            <strong>@Model.TradingUserCount</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="metric">
+            <span>Total orders</span>
+            <strong>@Model.TotalOrders</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="metric">
+            <span>Total market value</span>
+            <strong>@Model.FormatMoney(Model.TotalMarketValue)</strong>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5">User activity</h2>
+<div class="table-responsive mb-5">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Roles</th>
+                <th class="text-end">Orders</th>
+                <th class="text-end">Holdings</th>
+                <th class="text-end">Market value</th>
+                <th>Last trade</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.Roles</td>
+                <td class="text-end">@user.OrderCount</td>
+                <td class="text-end">@user.HoldingCount</td>
+                <td class="text-end">@Model.FormatMoney(user.PortfolioValue)</td>
+                <td>@(user.LastTradeAtUtc.HasValue ? user.LastTradeAtUtc.Value.ToLocalTime().ToString("g") : "-")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <h2 class="h5">Recent trades</h2>
+        @if (Model.RecentOrders.Count == 0)
+        {
+            <p class="text-muted">No user trades have been placed.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>User</th>
+                            <th>Symbol</th>
+                            <th>Side</th>
+                            <th class="text-end">Qty</th>
+                            <th class="text-end">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var order in Model.RecentOrders)
+                    {
+                        <tr>
+                            <td>@order.PlacedAtUtc.ToLocalTime().ToString("g")</td>
+                            <td>@order.Email</td>
+                            <td class="fw-semibold">@order.Symbol</td>
+                            <td>@order.Side</td>
+                            <td class="text-end">@order.Quantity</td>
+                            <td class="text-end">@Model.FormatMoney(order.Price)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    <div class="col-lg-5">
+        <h2 class="h5">Current holdings</h2>
+        @if (Model.Holdings.Count == 0)
+        {
+            <p class="text-muted">No active holdings.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Symbol</th>
+                            <th class="text-end">Qty</th>
+                            <th class="text-end">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var holding in Model.Holdings)
+                    {
+                        <tr>
+                            <td>@holding.Email</td>
+                            <td class="fw-semibold">@holding.Symbol</td>
+                            <td class="text-end">@holding.Quantity</td>
+                            <td class="text-end">@Model.FormatMoney(holding.MarketValue)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
